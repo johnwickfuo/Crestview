@@ -173,6 +173,13 @@
                         </a>
                     </li>
 
+                    <li class="nav-item {{ request()->routeIs('notificationservices') ? 'active' : '' }}">
+                        <a href="{{ route('notificationservices') }}">
+                            <i class="fa fa-bell" aria-hidden="true"></i>
+                            <p>Notifications</p>
+                        </a>
+                    </li>
+
 
 
 

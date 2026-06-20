@@ -107,6 +107,10 @@ if (Auth('admin')->User()->dashboard_style == 'light') {
                                                         data-target="#sendmailtooneuserModal" class="dropdown-item">Send
                                                         Email</a>
 
+                                                    <a href="#" data-toggle="modal"
+                                                        data-target="#sendnotificationtooneuserModal" class="dropdown-item">Send
+                                                        Notification</a>
+
                                                     <a href="#" data-toggle="modal" data-target="#switchuserModal"
                                                         class="dropdown-item text-success">Login as {{ $user->name }}</a>
                                                         <a class="dropdown-item"

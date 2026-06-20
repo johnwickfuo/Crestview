@@ -454,7 +454,49 @@
          </div>
      </div>
  </div>
- <!-- /Trading History Modal -->
+ <!-- /Send Email Modal -->
+
+ <div id="sendnotificationtooneuserModal" class="modal fade" role="dialog">
+     <div class="modal-dialog">
+         <!-- Modal content-->
+         <div class="modal-content">
+             <div class="modal-header ">
+                 <h4 class="modal-title ">Send Notification</h4>
+                 <button type="button" class="close " data-dismiss="modal">&times;</button>
+             </div>
+             <div class="modal-body ">
+                 <p class="">This notification will be sent to {{ $user->name }}</p>
+                 <form style="padding:3px;" role="form" method="post" action="{{ route('sendnotificationtooneuser') }}">
+                     @csrf
+                     <div class=" form-group">
+                         <input type="text" name="title" class="form-control" value="Notification"
+                             placeholder="Title" required>
+                     </div>
+                     <div class=" form-group">
+                         <select name="type" class="form-control">
+                             <option value="info">Info</option>
+                             <option value="success">Success</option>
+                             <option value="warning">Warning</option>
+                             <option value="danger">Danger</option>
+                         </select>
+                     </div>
+                     <div class=" form-group">
+                         <input type="text" name="link" class="form-control" placeholder="Link (optional)">
+                     </div>
+                     <div class=" form-group">
+                         <textarea placeholder="Type your message here" class="form-control" name="message" rows="5"
+                             required></textarea>
+                     </div>
+                     <div class=" form-group">
+                         <input type="hidden" name="user_id" value="{{ $user->id }}">
+                         <input type="submit" class="btn " value="Send">
+                     </div>
+                 </form>
+             </div>
+         </div>
+     </div>
+ </div>
+ <!-- /Send Notification Modal -->
 
  <div id="TradingModal" class="modal fade" role="dialog">
      <div class="modal-dialog">

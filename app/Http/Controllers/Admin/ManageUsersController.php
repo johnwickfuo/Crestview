@@ -541,6 +541,76 @@ class ManageUsersController extends Controller
         }
     }
 
+    // Send in-app notification to users
+    public function sendNotificationToUsers(Request $request)
+    {
+        $request->validate([
+            'category' => 'required|string',
+            'message' => 'required|string',
+        ]);
+
+        if ($request->category == "All") {
+            $users = User::all();
+        } elseif ($request->category == "No active plans") {
+            $users = User::whereDoesntHave('plans', function ($query) {
+                $query->where('active', 'yes');
+            })->get();
+        } elseif ($request->category == "No deposit") {
+            $users = User::doesntHave('dp')->get();
+        } elseif ($request->category == "Select Users") {
+            $users = User::whereIn('id', array_column((array) $request->users, null))->get();
+        } else {
+            $users = collect();
+        }
+
+        if (count($users) > 0) {
+            $title = $request->title ?: 'Notification';
+            $type = $request->type ?: 'info';
+            $link = $request->link ?: null;
+
+            foreach ($users as $user) {
+                NotificationHelper::create(
+                    $user->id,
+                    $request->message,
+                    $title,
+                    $type,
+                    null,
+                    $link
+                );
+            }
+
+            return redirect()->back()->with('success', 'Notification sent to ' . count($users) . ' user(s) successfully!');
+        }
+
+        return redirect()->back()->with('success', 'No user under selected category to send notification to');
+    }
+
+    // Send in-app notification to a single user
+    public function sendNotificationToOneUser(Request $request)
+    {
+        $request->validate([
+            'user_id' => 'required',
+            'message' => 'required|string',
+        ]);
+
+        $user = User::where('id', $request->user_id)->first();
+
+        if (!$user) {
+            return redirect()->back()->with('error', 'User not found.');
+        }
+
+        NotificationHelper::create(
+            $user->id,
+            $request->message,
+            $request->title ?: 'Notification',
+            $request->type ?: 'info',
+            null,
+            $request->link ?: null
+        );
+
+        return redirect()->back()->with('success', 'Notification sent successfully!');
+    }
+
     // Delete User investment Plan
     public function deleteplan($id)
     {

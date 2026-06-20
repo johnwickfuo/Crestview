@@ -262,6 +262,13 @@ class HomeController extends Controller
         ]);
     }
 
+    public function notificationServices()
+    {
+        return view('admin.notifications.index', [
+            'title' =>  "Notification services"
+        ]);
+    }
+
     //Return view agent route
     public function viewagent($agent)
     {

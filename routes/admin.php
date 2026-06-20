@@ -85,6 +85,9 @@ Route::middleware(['isadmin', '2fa'])->prefix('admin')->group(function () {
 	Route::get('dashboard/fetchusers',  [ManageUsersController::class, 'fetchUsers'])->name('fetchusers');
 
 	Route::get('dashboard/email-services',  [HomeController::class, 'emailServices'])->name('emailservices');
+	Route::get('dashboard/notification-services',  [HomeController::class, 'notificationServices'])->name('notificationservices');
+	Route::post('dashboard/sendnotification', [ManageUsersController::class, 'sendNotificationToUsers'])->name('sendnotificationtousers');
+	Route::post('dashboard/sendnotificationsingle', [ManageUsersController::class, 'sendNotificationToOneUser'])->name('sendnotificationtooneuser');
 	Route::get('dashboard/createnewuser',  [HomeController::class, 'createnewuser'])->name('createnewuser');
 	Route::get('dashboard/about',  [HomeController::class, 'aboutonlinetrade'])->name('aboutonlinetrade');
 	Route::get('dashboard/mwithdrawals',  [HomeController::class, 'mwithdrawals'])->name('mwithdrawals');
